@@ -28,10 +28,9 @@ class GeminiClinicAgent:
         self.client = None
         if HAS_GENAI and self.api_key:
             try:
-                # Loggear los primeros caracteres para depuración segura
-                logger.info(f"Inicializando cliente Gemini con API Key que inicia en: {self.api_key[:8]}...")
+                # No se registra ningún fragmento de la clave (política de seguridad)
                 self.client = genai.Client(api_key=self.api_key)
-                logger.info("Cliente de Google Gemini 2.5 Flash inicializado con éxito.")
+                logger.info(f"Cliente de Google Gemini inicializado (modelo: {settings.GEMINI_MODEL}).")
             except Exception as e:
                 logger.warning(f"No se pudo inicializar el cliente Gemini: {e}")
 
